@@ -1,0 +1,6 @@
+.deps/
+.venv/
+__pycache__/
+*.download
+backend/models/*.task
+miniprogram/project.private.config.json

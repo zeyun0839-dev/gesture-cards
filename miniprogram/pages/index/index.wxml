@@ -1,0 +1,57 @@
+<view class="screen">
+  <view class="toolbar">
+    <text class="section-title">演讲提示卡</text>
+    <button class="quiet" bindtap="toggleSettings">{{settings ? '收起设置' : '连接设置'}}</button>
+  </view>
+  <view wx:if="{{settings}}" class="panel settings">
+    <text class="label">Python 服务地址</text>
+    <input value="{{addressDraft}}" bindinput="changeAddress" placeholder="http://127.0.0.1:8765" />
+    <button class="primary" bindtap="saveAddress">保存地址</button>
+  </view>
+
+  <view class="cue">
+    <view class="cue-top">
+      <text>提示卡 {{index + 1}} / {{cards.length}}</text>
+      <button class="cue-link" bindtap="editCard">编辑</button>
+    </view>
+    <text class="cue-title">{{cards[index].title}}</text>
+    <text class="cue-body" user-select>{{cards[index].body}}</text>
+  </view>
+  <view class="paging">
+    <button bindtap="previous" disabled="{{index === 0 || editing}}">‹ 上一张</button>
+    <button bindtap="forward" disabled="{{index === cards.length - 1 || editing}}">下一张 ›</button>
+  </view>
+
+  <view wx:if="{{editing}}" class="panel settings">
+    <text class="label">{{adding ? '新增提示卡' : '编辑提示卡'}}</text>
+    <input maxlength="32" value="{{titleDraft}}" bindinput="changeTitle" placeholder="标题" />
+    <textarea maxlength="240" value="{{bodyDraft}}" bindinput="changeBody" placeholder="正文（最多 240 字）" />
+    <view class="row">
+      <button class="primary" bindtap="saveCard">保存</button>
+      <button class="secondary" bindtap="closeEditor">取消</button>
+      <button wx:if="{{!adding && cards.length > 1}}" class="quiet danger" bindtap="deleteCard">删除</button>
+    </view>
+  </view>
+  <button wx:else class="add" bindtap="addCard">＋ 新增提示卡</button>
+
+  <view class="panel gesture">
+    <text class="section-title">手势控制</text>
+    <view class="gesture-guide">
+      <view><text class="symbol">↑</text><text>拇指向上 · 下一张</text></view>
+      <view><text class="symbol">↓</text><text>拇指向下 · 上一张</text></view>
+    </view>
+    <camera wx:if="{{camera}}" class="camera" device-position="front" flash="off"
+      frame-size="small" bindinitdone="cameraReady" binderror="cameraError" bindstop="cameraError" />
+    <view class="state" aria-live="polite">
+      <text class="label">{{status}}</text>
+      <text wx:if="{{detail}}" class="detail">{{detail}}</text>
+    </view>
+    <view class="row">
+      <button class="primary" bindtap="toggleCamera" disabled="{{selecting || editing}}">
+        {{camera ? '关闭相机' : checking ? '取消连接' : '开启相机'}}
+      </button>
+      <button class="secondary" bindtap="choosePhoto" disabled="{{selecting || editing}}">选手势照片</button>
+    </view>
+    <text class="note">画面发送到设置中的 Python 服务识别，应用不保存画面。</text>
+  </view>
+</view>

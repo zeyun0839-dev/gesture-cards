@@ -1,0 +1,10 @@
+{
+  "pages": ["pages/index/index"],
+  "window": {
+    "navigationBarTitleText": "手势翻页",
+    "navigationBarTextStyle": "black",
+    "navigationBarBackgroundColor": "#f5f3ed",
+    "backgroundColor": "#f5f3ed"
+  },
+  "style": "v2"
+}

@@ -1,0 +1,9 @@
+{
+  "appid": "touristappid",
+  "projectname": "gesture-cards",
+  "compileType": "miniprogram",
+  "setting": {
+    "urlCheck": false,
+    "es6": true
+  }
+}

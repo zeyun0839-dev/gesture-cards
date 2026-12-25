@@ -1,0 +1,65 @@
+page {
+  color: #1e2824;
+  background: #f5f3ed;
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.screen { padding: 24rpx 30rpx calc(40rpx + env(safe-area-inset-bottom)); }
+.toolbar, .cue-top, .row, .paging { display: flex; align-items: center; gap: 16rpx; }
+.toolbar, .cue-top { justify-content: space-between; }
+.toolbar { margin-bottom: 19rpx; }
+.section-title { font-size: 34rpx; font-weight: 700; }
+button {
+  margin: 0;
+  padding: 0 22rpx;
+  border-radius: 14rpx;
+  min-height: 72rpx;
+  line-height: 72rpx;
+  font-size: 27rpx;
+  font-weight: 600;
+  white-space: nowrap;
+}
+button::after { border: none; }
+button[disabled] { opacity: .5; }
+.quiet, .cue-link { background: transparent; color: #315c4c; padding: 0 10rpx; }
+.cue {
+  background: #183a31;
+  color: #fffaf0;
+  border-radius: 22rpx;
+  padding: 22rpx 30rpx 38rpx;
+  min-height: 235rpx;
+}
+.cue-top { color: #b7d4c4; font-size: 25rpx; }
+.cue-link { color: #d8efdf; }
+.cue-title, .cue-body { display: block; overflow-wrap: anywhere; }
+.cue-title { font-size: 52rpx; font-weight: 700; margin: 8rpx 0 17rpx; }
+.cue-body { font-size: 32rpx; line-height: 1.6; white-space: pre-wrap; }
+.paging { margin-top: 16rpx; }
+.paging button, .row button { flex: 1; }
+.paging button, .secondary { background: #e8eee8; color: #24463b; }
+.add { margin: 9rpx 0 19rpx; background: transparent; color: #315c4c; width: 100%; }
+.panel { background: #fffdfa; border: 1rpx solid #e2e0d7; border-radius: 20rpx; padding: 24rpx; }
+.settings { margin: 18rpx 0; }
+.label { font-weight: 600; font-size: 27rpx; }
+input, textarea {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 13rpx 0;
+  padding: 16rpx;
+  background: #f2f2ec;
+  color: #1e2824;
+  border-radius: 10rpx;
+  font-size: 27rpx;
+}
+input { min-height: 72rpx; }
+textarea { height: 172rpx; }
+.primary { background: #28634e; color: #fff; }
+.danger { color: #a03930; }
+.gesture-guide { display: flex; flex-wrap: wrap; gap: 10rpx 22rpx; margin: 18rpx 0; font-size: 24rpx; }
+.gesture-guide view { display: flex; align-items: center; gap: 8rpx; }
+.symbol { display: inline-block; padding: 0 9rpx; border-radius: 7rpx; background: #e8eee8; color: #254b3c; }
+.camera { width: 100%; height: 320rpx; border-radius: 12rpx; margin-bottom: 16rpx; }
+.state { padding: 15rpx 17rpx; background: #f2f2ec; border-radius: 11rpx; margin-bottom: 16rpx; }
+.detail, .note { display: block; color: #48544d; font-size: 24rpx; line-height: 1.5; }
+.detail { margin-top: 4rpx; }
+.note { margin-top: 14rpx; }
